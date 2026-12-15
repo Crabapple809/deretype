@@ -64,6 +64,7 @@
   .result.on{display:flex}
   .card{background:var(--bg2);border:1px solid var(--line);padding:30px 24px;margin-bottom:12px;border-radius:1px}
   .ch{font-size:9px;letter-spacing:.32em;color:var(--rose);margin-bottom:20px;font-weight:700}
+  .ch.mt{margin-top:26px}
   .tname{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:38px;font-weight:600;line-height:1.18;margin:0 0 4px}
   .ten{font-size:10px;letter-spacing:.24em;color:var(--dim);margin-bottom:22px}
   .combo{font-family:"Songti SC",Georgia,serif;font-size:15px;color:var(--mint);letter-spacing:.04em;margin-bottom:20px}
@@ -81,10 +82,20 @@
   .idx .l{font-size:10px;letter-spacing:.14em;color:var(--dim);margin-bottom:5px}
   .idx .n{font-family:"Songti SC",Georgia,serif;font-size:20px}
   .idx .n em{font-style:normal;font-size:11px;color:var(--dim);margin-left:5px}
-  .note{font-size:12px;color:var(--dim);line-height:1.8}
+  .note{font-size:13px;color:#B7B2BE;line-height:1.95;margin:0}
   .clash{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);line-height:1.8}
   .clash b{color:var(--mint);font-weight:600;font-family:"Songti SC",Georgia,serif;font-size:13px}
-  .foot{font-size:10px;color:#5C5866;text-align:center;letter-spacing:.1em;margin-top:14px}
+  .clash .row + .row{margin-top:10px}
+  .tips{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+  .tips li{font-size:13px;color:#B7B2BE;line-height:1.9;padding-left:18px;position:relative}
+  .tips li:before{content:'';position:absolute;left:0;top:11px;width:7px;height:1px;background:var(--rose)}
+  .numbox{display:flex;flex-direction:column;gap:26px}
+  .numbox > div{width:100%}
+  .numbox .big{font-family:"Songti SC",Georgia,serif;font-size:30px;line-height:1.1;color:var(--ink)}
+  .numbox .big em{font-style:normal;font-size:11px;color:var(--dim);margin-left:3px}
+  .numbox .cap{font-size:11px;color:var(--dim);letter-spacing:.1em;margin-bottom:8px}
+  .numbox .exp{font-size:12px;color:#8A8592;line-height:1.8;margin-top:10px}
+  .foot{font-size:11px;color:#5C5866;text-align:center;letter-spacing:.04em;margin-top:14px;line-height:1.9}
   .acts{display:flex;flex-direction:column;gap:9px;margin-top:4px}
 </style>
 </head>
@@ -92,13 +103,13 @@
 <div class="app">
 
   <section class="cover on" id="cover">
-    <div class="kicker">DERETYPE DIAGNOSIS / 15 SCENES</div>
+    <div class="kicker">DERETYPE DIAGNOSIS / 24 SCENES</div>
     <h1>你是<br>哪种<span class="r">娇</span></h1>
     <p class="sub">傲娇 · 病娇 · 三无 · 社恐 · 腹黑 · 元气 · 天然 · 公主</p>
     <p class="lede">不问你「像不像」，只问你「那一刻会做什么」。<br>答完给你一个主属性、一个副属性，还有两个不太体面的数值。</p>
     <div class="hr"></div>
     <div class="stats">
-      <div><b>15</b>个情境</div>
+      <div><b>24</b>个情境</div>
       <div><b>8</b>种属性</div>
       <div><b>64</b>种组合</div>
     </div>
@@ -106,7 +117,7 @@
   </section>
 
   <section class="quiz" id="quiz">
-    <div class="top"><span id="qi">01 / 15</span><span id="qg">SCENE</span></div>
+    <div class="top"><span id="qi">01 / 24</span><span id="qg">SCENE</span></div>
     <div class="pbar"><i id="pb"></i></div>
     <div class="scen" id="scen">情境 01</div>
     <h2 class="qtext" id="qt"></h2>
@@ -126,18 +137,56 @@
         <div><div class="l">危险指数</div><div class="n" id="rdanger">—</div></div>
         <div><div class="l">攻略难度</div><div class="n" id="rhard">—</div></div>
       </div>
-      <div class="clash" id="rclash">—</div>
+      <div class="clash">
+        <div class="row" id="rclash">—</div>
+        <div class="row" id="rbest">—</div>
+      </div>
     </div>
+
     <div class="card">
-      <div class="ch">CAUTION</div>
-      <div class="note" id="rnote1">—</div>
-      <div class="note" id="rnote2" style="margin-top:13px;padding-top:13px;border-top:1px solid var(--line)">—</div>
+      <div class="ch">READING / 你是谁</div>
+      <p class="note" id="rReal">—</p>
     </div>
+
+    <div class="card">
+      <div class="ch">SEEN / 别人眼里的你</div>
+      <p class="note" id="rSeen">—</p>
+      <div class="ch mt">COST / 你要付的代价</div>
+      <p class="note" id="rCost">—</p>
+    </div>
+
+    <div class="card">
+      <div class="ch">THE OTHER SIDE / 你的背面</div>
+      <div class="combo" id="rSubName">—</div>
+      <p class="note" id="rSub">—</p>
+    </div>
+
+    <div class="card">
+      <div class="ch">HOW TO / 相处提示</div>
+      <ul class="tips" id="rTips"></ul>
+    </div>
+
+    <div class="card">
+      <div class="ch">NUMBERS / 这两个数值怎么读</div>
+      <div class="numbox">
+        <div>
+          <div class="cap">危险指数</div>
+          <div class="big" id="rd2">—</div>
+          <div class="exp" id="rdExp">—</div>
+        </div>
+        <div>
+          <div class="cap">攻略难度</div>
+          <div class="big" id="rh2">—</div>
+          <div class="exp" id="rhExp">—</div>
+        </div>
+      </div>
+    </div>
+
     <div class="acts">
       <button class="btn" onclick="shot()">截图保存你的属性卡</button>
       <button class="btn line" onclick="restart()">重新鉴定</button>
     </div>
-    <div class="foot">娱乐向测试 · 不代表任何心理学诊断</div>
+    <div class="foot">它不是心理学量表，是一面照得有点太准的镜子。<br>别当真，但也别急着否认。</div>
   </section>
 
 </div>
@@ -146,121 +195,216 @@
 /* ================= 属性定义 ================= */
 const T = {
   T:{name:'傲娇', en:'TSUNDERE', line:'嘴上最先否认，心里最先在意。',
-     note:'你的问题从来不是不喜欢，是不肯第一个承认。你习惯用「随便」把在意包起来，然后等对方拆。'},
+     real:'「不喜欢」是你的安全词。你先说不要，是因为万一对方也不要，你就不会显得多余。你在意的证据全藏在细节里：他随口提过一次的东西你记得，他一句没什么意思的话你反复想。你不是不坦诚，你只是把坦诚当成一件风险很高的事，要等到确信安全才肯拿出来。',
+     seen:'别人眼里的你有点难搞，忽冷忽热，说话像在挑刺。熟的人知道你不是，但大多数人到「你好像不太好相处」这一句就停下了，没再往下走。你被误解的次数比你以为的多，只是你从来懒得纠正。',
+     cost:'你失去的通常不是关系，是解释自己的机会。你等对方先开口，对方等你先开口，然后就没有然后了。很多年后你才发现，那件事只差一个人说一句软话，而那个人本来可以是你。',
+     tips:['把「随便」换成一个具体的选项，哪怕很小，别人需要知道你也有偏好。','允许自己先说一次「我在意」，不用配任何解释，也不用加一句「其实也没什么」。','留意你否认得最快的那件事——那就是答案。'],
+     subline:'你身上有一层不肯拆的包装，越在意越硬。'},
+
   Y:{name:'病娇', en:'YANDERE', line:'爱到没有边界，是浪漫，也是警报。',
-     note:'你以为自己在深情，别人看到的是一个不肯松手的人。你的爱很浓，但浓度高到会让人缺氧。'},
+     real:'你不是控制欲强，你是怕失去。你把关系当成一样必须随时确认的东西：他回消息的速度、他朋友圈的顺序、他提起别人的次数。你不是不信他，你是不信「什么都不用做也能被留下」这件事。所以你一直在做点什么，做得越多，越不敢停。',
+     seen:'别人感受到的是压力。你说的是关心，他听到的是审查；你以为在靠近，他只觉得被盯着。你越用力他越退，他越退你越用力，这个循环你其实看得见，但停不下来。',
+     cost:'你的爱是真的，但浓度太高会让人缺氧。最后留下的往往不是最爱你的人，是最能忍的人。而你要花很久才明白，容忍和爱不是一回事。',
+     tips:['给关系留一块不用汇报的空白，那块空白不是失控，是呼吸。','想问的那句话，先放 24 小时。第二天还想问，再问。','把「他会不会走」换成「我今天过得怎么样」，问题换了，人才回得来。'],
+     subline:'你的在意是有重量的，靠近的人能感觉到。'},
+
   K:{name:'三无', en:'KUUDERE', line:'不是冷淡，是没什么非要表达的。',
-     note:'你的情绪不是没有，是不往外走。你安静得让人以为你好相处，其实你只是懒得解释。'},
+     real:'你的情绪不是没有，是不往外走。事情发生的当下你已经在心里处理完了，所以等别人看到你的时候，只剩下一个没有表情的结论。你不是不在乎，你是觉得说出来很麻烦，而且未必有人听得懂——解释一遍的成本，常常比憋着更高。',
+     seen:'你好相处，但不亲近。别人跟你待着舒服，却说不清你喜欢什么、讨厌什么。时间久了会有人得出一个结论：你不需要任何人。这个结论是错的，但你从来没否认过。',
+     cost:'你很少被误解，因为你根本不提供可以被误解的材料。代价是几乎所有关系都停在浅水区，包括你其实想游进去的那一段。',
+     tips:['每周主动说一次真实感受，哪怕只有「今天有点烦」四个字。','别人问「你怎么想」的时候，别答「都行」。那是你的默认答案，也是别人放弃追问的原因。','想让谁靠近，就露出一个破口。什么都不露，别人只能站在门外。'],
+     subline:'你身上有一块安静的地方，别人进不去，你也没开门。'},
+
   D:{name:'社恐娇', en:'DANDERE', line:'想被看见，又怕被看见。',
-     note:'你在心里演完了整场戏，然后什么也没说。机会大多不是被抢走的，是被你放走的。'},
+     real:'你在心里演完了整场戏，然后什么也没说。你不是没想法，你是先算了一遍被拒绝的成本，然后决定不冒这个险。你的沉默里全是台词：反驳的、表白的、挽留的，一句都没发出去。你不是胆小，你是把「被否定」的痛感估得比大多数人都高。',
+     seen:'别人觉得你安静、好说话、没什么意见。没人知道你回去以后会为一句没说出口的话难过两天，也没人知道你在群里打了又删的那几行字。你的存在感低到你开始怀疑自己是不是真的没什么可说的。',
+     cost:'机会大多不是被抢走的，是被你放走的。你输的从来不是能力，是那三秒的犹豫。更贵的是，你会慢慢相信「我不行」——而你只是没开口。',
+     tips:['把「我要说得好」换成「我先说一句」。说错可以改，不说没有第二次。','给自己定 5 秒规则：想到就说，不许在脑子里过第二遍。','从文字开始。你打字比说话勇敢，那就先用文字把人留住。'],
+     subline:'你有一整套没发出去的话，都存着。'},
+
   G:{name:'元气', en:'GENKI', line:'能量太高，靠近的人会被带着跑。',
-     note:'你是那种把气氛点起来的人。好处是没人会尴尬，坏处是没人知道你也需要被接住。'},
+     real:'你是那种把气氛点起来的人。你不是没有低的时候，你是不允许自己低——你一低，场子就冷了，冷场这件事比你自己难受更让你难受。所以你总是先热起来，热到别人以为你天生就是这样。',
+     seen:'大家觉得你什么都不缺，永远有电，永远不会累。所以你难过的时候没人当真，包括你自己。你说「我最近有点累」，别人会笑，说你怎么可能累。',
+     cost:'你最容易的疲惫是「笑着累」。你照顾了所有人的情绪，然后发现没有一个人问你要不要被照顾。你把热闹给了别人，把安静留给自己，而安静的时候你其实很难受。',
+     tips:['允许自己在信任的人面前没电，不用解释，也不用补一句「我没事」。','别永远做那个先开口的人，试着等一次，看看谁会来找你。','你的价值不是「让气氛好」。没有你在笑，天也不会塌。'],
+     subline:'你把场子撑起来的时候，自己常站在外面。'},
+
   H:{name:'腹黑', en:'HARAGURO', line:'笑得最好看的时候，通常在记账。',
-     note:'你不吵不闹，你只记得。你从不报复，你只是从此不再给。'},
+     real:'你不吵不闹，你只记得。你把每一次伤害收进一个文件夹，不发作，也不删除。你不是不想报复，你是知道当场发作会输，所以选择一种更慢、更彻底的方式：从此不再给你任何真心。你笑得越客气，退得越远。',
+     seen:'别人觉得你脾气好、好相处、什么都无所谓。真正得罪过你的人知道，你不是原谅了，是把你从名单上划掉了——而且划得很安静，你甚至不知道自己是什么时候被划掉的。',
+     cost:'你保护了自己，也隔离了自己。你几乎不给人第二次机会，所以也没人有机会真正了解你。你赢了每一场，然后发现自己一个人站在场上。',
+     tips:['把「记账」换成一次直说，哪怕说得很轻，也比记三年便宜。','分清「他是故意的」和「他只是没注意到」，你把太多无心当成了有意。','允许一次不记。不是原谅他，是放过你自己那部分注意力。'],
+     subline:'你笑着的时候，脑子里有一份名单。'},
+
   N:{name:'天然', en:'TENNEN', line:'不是装傻，是真的没往那个方向想。',
-     note:'你的钝感是一种保护。你很少受伤，但也常常错过——有些话，说出口就那一次。'},
+     real:'你的钝感是一种保护。别人在揣测的那些暗流、暗示、话里有话，你根本没接收到，所以你活得比他们轻。这不是笨，是你的天线没往那个频率上调——你接收的是别的东西：天气、细节、一个人说话时的表情。',
+     seen:'大家觉得你可爱、好相处、有点迷糊。也有人觉得你在装，因为在他们眼里，不可能有人真的没听懂。你没解释，你只是又没听懂了一次。',
+     cost:'你很少受伤，但也常常错过。有些话只说一次，有些暗示只出现一个晚上，你没接住，它就没了。你后来想起来，会觉得可惜，但当时你真的不在那个频道上。',
+     tips:['重要的人说话时，把手机放下。你的错过大多发生在分神的那两秒。','允许自己问「你刚才那句话是什么意思」。问一次尴尬三秒，猜错尴尬三年。','你的直觉比你以为的准，它常在你忽略的地方提醒你——别急着用道理盖过去。'],
+     subline:'你身上有一层雾，别人看不清你，你也不急着看清别人。'},
+
   P:{name:'公主', en:'HIME', line:'不讨好，也不解释。',
-     note:'你知道自己值多少，所以不肯降价。这在关系里是优点，在团队里有时是麻烦。'}
+     real:'你知道自己值多少，所以不肯降价。你不是傲慢，你是很早就算清楚了一件事：只要我退一步，就会有人要我退第二步。于是你把姿态放在前面，把柔软放在后面——大多数人只看到前面那一层，然后决定不再往前。',
+     seen:'别人觉得你有距离、有要求、不太好接近。也正因为这样，靠近你的人通常是认真想靠近的。你筛掉了很多热闹，留下的不多，但那几个都是真的。',
+     cost:'你的标准保护了你，也筛掉了很多人。有时候你守住的是尊严，有时候你守住的只是「不肯先低头」的习惯，两者看起来一模一样，你自己也常常分不清。',
+     tips:['分清「这是我的底线」和「这是我不想认输」。前者值得守，后者会把你困住。','允许自己在安全的人面前不体面一次。你不需要永远是那个站得最直的人。','提要求时加一句原因，别人会从「被命令」变成「被需要」。'],
+     subline:'你的姿态很稳，稳到别人不敢轻易靠近。'}
 };
 
-/* ================= 15 个情境 ================= */
-/* 每题 4 个选项，分别指向不同属性 */
+/* ================= 24 个情境 ================= */
+/* 3 组 × 8 题，四个选项分别指向四个不同属性，八个属性各出现 12 次 */
 const QS = [
- {t:'你推的新周边限量 30 个，你抢到了。', o:[
-   {k:'T', x:'「抢是抢到了，其实也没多想要。」'},
-   {k:'Y', x:'顺手把剩下两个号也下单了，万一以后绝版'},
-   {k:'D', x:'抢到之后没敢发，怕被人问「你不是说不买了吗」'},
-   {k:'G', x:'直接在群里刷屏，拉着五个朋友一起抢'}]},
+ /* ---- A 组 ---- */
+ {t:'你担的番出了剧场版，预约页开了。', o:[
+   {k:'T', x:'先放购物车，过两天再说吧，反正也没多想要。'},
+   {k:'Y', x:'三个号各约一份，怕以后绝版只剩一份。'},
+   {k:'K', x:'直接下单，没跟任何人说。'},
+   {k:'D', x:'想发朋友圈，写了又删，最后没发。'}]},
 
- {t:'评论区有人说「你推的番很烂」。', o:[
-   {k:'H', x:'笑着回「嗯嗯，你说得对」，然后截图存好'},
-   {k:'N', x:'认真问他为什么这么觉得，聊了半小时'},
-   {k:'K', x:'不回，也不删，就当没看见'},
-   {k:'P', x:'「那你还点进来。」然后拉黑'}]},
+ {t:'有人在群里说你担的角色是「舔狗」。', o:[
+   {k:'G', x:'直接怼回去，输出一大段，然后气就消了。'},
+   {k:'H', x:'回一句「哈哈，你说得对」，截图存好。'},
+   {k:'N', x:'认真问他为什么这么觉得，聊了半小时。'},
+   {k:'P', x:'「那你别看。」然后拉黑。'}]},
 
- {t:'暗恋的人给你发「在吗」。', o:[
-   {k:'D', x:'打了十遍草稿，最后只回了一个「在」'},
-   {k:'T', x:'隔四十分钟才回「干嘛」'},
-   {k:'G', x:'「在在在！怎么了怎么了！」'},
-   {k:'Y', x:'回「在」，然后开始想他为什么找我'}]},
+ {t:'暗恋的人在朋友圈发了「有点烦」。', o:[
+   {k:'T', x:'「早点睡。」发完把手机翻过去。'},
+   {k:'Y', x:'立刻私聊，连问三句「怎么了」。'},
+   {k:'G', x:'「烦啥！我陪你骂！」'},
+   {k:'N', x:'点了个赞，然后自己也去忙了。'}]},
 
- {t:'一个不太熟的人突然对你特别好。', o:[
-   {k:'K', x:'先观察三天，什么都不表态'},
-   {k:'D', x:'觉得他有目的，本能想躲'},
-   {k:'N', x:'直接接受，觉得很暖'},
-   {k:'H', x:'接受，同时在心里记了一笔'}]},
+ {t:'课上小组作业，你被分到最摸鱼的那一组。', o:[
+   {k:'K', x:'自己把活做完，一个字都没抱怨。'},
+   {k:'D', x:'想说，但最后什么也没说。'},
+   {k:'H', x:'嘴上说没事，把每个人的贡献都记下来了。'},
+   {k:'P', x:'直接在群里把分工重新排了一遍。'}]},
 
- {t:'约好 7 点见，他 8 点才到。', o:[
-   {k:'T', x:'一句「没事」，然后一整天话都变少'},
-   {k:'H', x:'笑着说没关系，请他吃了顿饭，账记着'},
-   {k:'G', x:'当场骂他一顿，五分钟后一起去吃饭'},
-   {k:'K', x:'什么都没说，下次不再约他'}]},
+ {t:'有人当众说「你好像挺高冷的」。', o:[
+   {k:'T', x:'「我哪有。」（其实有点高兴被注意到）'},
+   {k:'K', x:'「嗯，是有点。」'},
+   {k:'G', x:'「我？我高冷？我今天话最多吧！」'},
+   {k:'H', x:'笑回「遇到你就不高冷了」，心里给他记了一条。'}]},
 
- {t:'凌晨三点，你突然很想找个人说话。', o:[
-   {k:'D', x:'打开对话框，又关掉'},
-   {k:'Y', x:'去翻那个人的主页，一路翻到三年前'},
-   {k:'G', x:'直接打给最熟的那个，不管他睡没睡'},
-   {k:'N', x:'发了个表情包，然后自己也忘了想说什么'}]},
+ {t:'你发的笔记只有 30 个赞，别人的同款一万赞。', o:[
+   {k:'Y', x:'反复点开他的主页，看了很久，想知道是哪一点比你强。'},
+   {k:'D', x:'删了，觉得自己果然不适合发。'},
+   {k:'N', x:'「原来这样也行啊。」然后去吃饭了。'},
+   {k:'P', x:'「他运气好。」然后继续发自己的。'}]},
 
- {t:'喜欢的人在群里说「我最近有点累」。', o:[
-   {k:'Y', x:'立刻私聊，连问三句「怎么了」'},
-   {k:'T', x:'在群里说「那你早点睡」，私聊什么都没说'},
-   {k:'D', x:'想了很久，最后只点了个赞'},
-   {k:'H', x:'什么都没说，第二天给他带了杯咖啡'}]},
+ {t:'朋友突然说「你最近变了」。', o:[
+   {k:'T', x:'「没变。」然后一句话都不多说。'},
+   {k:'D', x:'心里一慌，一直在想自己哪里做错了。'},
+   {k:'G', x:'「是吗？变帅了？」'},
+   {k:'P', x:'「那要看对谁。」'}]},
 
- {t:'有人当众夸你。', o:[
-   {k:'D', x:'脸红，想立刻消失'},
-   {k:'T', x:'「也还好吧」，心里高兴了一整天'},
-   {k:'P', x:'坦然收下，顺便回夸一句'},
-   {k:'K', x:'「嗯。」然后没有下文'}]},
+ {t:'有人在背后说了你一句难听的，你知道了。', o:[
+   {k:'Y', x:'反复想那句话，想了一整晚，还去翻那个人的主页。'},
+   {k:'K', x:'什么都没发生一样，继续做自己的事。'},
+   {k:'H', x:'什么都没说，但从此对他再没说过一句真心话。'},
+   {k:'N', x:'「他可能是心情不好吧。」'}]},
 
- {t:'好朋友交了新朋友，最近不太找你。', o:[
-   {k:'Y', x:'反复看他们的合照，看很多遍'},
-   {k:'D', x:'不主动问，但开始减少主动'},
-   {k:'H', x:'什么都没说，把她从置顶拉了下来'},
-   {k:'G', x:'直接问「你是不是不爱我了」'}]},
+ /* ---- B 组 ---- */
+ {t:'凌晨他给你发「睡了吗」。', o:[
+   {k:'T', x:'「睡了。」（然后一直没睡）'},
+   {k:'Y', x:'秒回，然后开始想他为什么这个时候找我。'},
+   {k:'K', x:'「没。」然后等他继续说。'},
+   {k:'D', x:'打了十遍，最后只回了一个「嗯」。'}]},
 
- {t:'第一次见面的人说「你看起来很难接近」。', o:[
-   {k:'K', x:'「嗯，是这样。」'},
-   {k:'T', x:'「我哪有。」（其实很高兴被注意）'},
-   {k:'N', x:'「真的吗？我觉得我挺随和的啊。」'},
-   {k:'P', x:'「那是因为你还没跟我熟。」'}]},
+ {t:'社团活动，全场没人愿意上台。', o:[
+   {k:'G', x:'「我来！」直接上去。'},
+   {k:'H', x:'「我可以，不过……」先让别人上，自己在后台控场。'},
+   {k:'N', x:'「要我上吗？我讲得不好啊。」然后真上去了，讲得还行。'},
+   {k:'P', x:'「我可以，但流程得按我的来。」'}]},
+
+ {t:'你买到的东西，卖家发错货了。', o:[
+   {k:'T', x:'「算了，也没什么大问题。」（心里不爽一整天）'},
+   {k:'Y', x:'连着发了八条消息，还去翻他店铺的评价。'},
+   {k:'G', x:'「哥，你这发错了诶！」配张图，五分钟聊成朋友。'},
+   {k:'N', x:'「哦，可能我看错了。」然后自己留着。'}]},
+
+ {t:'室友半夜外放，你连着三天没睡好。', o:[
+   {k:'K', x:'买副耳塞，不说什么。'},
+   {k:'D', x:'在群里打了一行字，删掉，最后什么都没发。'},
+   {k:'H', x:'什么都没说，但开始不叫他一起吃饭。'},
+   {k:'P', x:'「你戴个耳机。」'}]},
+
+ {t:'有人给你送了杯奶茶，你不知道为什么。', o:[
+   {k:'T', x:'「干嘛？不用。」（拿着喝了）'},
+   {k:'K', x:'「谢了。」没多问。'},
+   {k:'G', x:'「哇你怎么知道我想喝！爱你！」'},
+   {k:'H', x:'收下，笑着说谢谢，心里在算他想要什么。'}]},
+
+ {t:'朋友最近跟别人玩得比跟你多。', o:[
+   {k:'Y', x:'反复看他们的合照，看了很多遍。'},
+   {k:'D', x:'不主动问，但开始减少主动。'},
+   {k:'N', x:'没注意到，等她来找你才想起来好久没见。'},
+   {k:'P', x:'「行啊，那我也忙我的。」'}]},
+
+ {t:'你喜欢的人当着你的面夸了别人一句。', o:[
+   {k:'T', x:'「他人是不错。」（然后一晚上没说话）'},
+   {k:'D', x:'笑着附和，回去难过了一整晚。'},
+   {k:'G', x:'「是吧！我也觉得他挺好的！」真心不介意。'},
+   {k:'P', x:'「哦。那我呢？」'}]},
 
  {t:'你被误会了，对方还在气头上。', o:[
-   {k:'H', x:'让他先气着，等他自己发现'},
-   {k:'T', x:'憋着，一句解释都不给'},
-   {k:'D', x:'先道歉，虽然不知道自己错在哪'},
-   {k:'Y', x:'一直解释，解释到对方有点怕'}]},
+   {k:'Y', x:'一直解释，解释到对方有点怕。'},
+   {k:'K', x:'不解释，等他气消了再说。'},
+   {k:'H', x:'让他先气着，等他自己发现。'},
+   {k:'N', x:'「啊？我什么时候说的？」'}]},
 
- {t:'一个人待着的时候，你最常——', o:[
-   {k:'N', x:'发呆，然后突然想起一件很久以前的事'},
-   {k:'Y', x:'点开那个人的动态'},
-   {k:'K', x:'什么都不做，也不需要做什么'},
-   {k:'G', x:'找人说话，或者去群里冒个泡'}]},
+ /* ---- C 组 ---- */
+ {t:'你的推被骂了，评论区吵成一片。', o:[
+   {k:'T', x:'「喜欢是我的事。」然后关掉评论。'},
+   {k:'Y', x:'一条一条看，谁骂的最狠都记住了。'},
+   {k:'K', x:'不参与，继续买自己的谷。'},
+   {k:'D', x:'想说什么，打了一半，全删了。'}]},
 
- {t:'有人想借你最喜欢的那本漫画。', o:[
-   {k:'P', x:'借，但会补一句「弄坏你赔」'},
-   {k:'N', x:'直接给，还附赠讲解'},
-   {k:'K', x:'「不借。」也不觉得不好意思'},
-   {k:'Y', x:'借，然后每天问一次「看完了吗」'}]},
+ {t:'考试周，朋友半夜找你哭。', o:[
+   {k:'G', x:'「别哭！我现在过来！」穿了鞋就出门。'},
+   {k:'H', x:'「你先说，我听着。」一边听一边判断她到底想要什么。'},
+   {k:'N', x:'「怎么了怎么了？」然后陪她一起难过。'},
+   {k:'P', x:'「你先别哭，说清楚发生了什么。」'}]},
 
- {t:'你生气的时候——', o:[
-   {k:'P', x:'明确告诉你哪里不对，然后要一个道歉'},
-   {k:'G', x:'当场炸，五分钟就好'},
-   {k:'H', x:'笑得更甜，然后慢慢疏远'},
-   {k:'N', x:'过一会儿自己就忘了为什么生气'}]},
+ {t:'有人问你「你是不是喜欢他」。', o:[
+   {k:'T', x:'「怎么可能。」'},
+   {k:'Y', x:'「你觉得呢？」然后盯着对方看。'},
+   {k:'G', x:'「啊？有吗？我对他挺好的啊。」'},
+   {k:'N', x:'「啊……不知道诶。」'}]},
 
- {t:'漫展上，你看到一个和你推几乎一样的 coser。', o:[
-   {k:'P', x:'走过去，很自然地问能不能合照'},
-   {k:'G', x:'冲过去抱住，还要了联系方式'},
-   {k:'D', x:'想看，但绕开了那个摊位'},
-   {k:'N', x:'站在旁边看了很久，被对方发现才反应过来'}]}
+ {t:'你努力做的东西，被人当众挑了个毛病。', o:[
+   {k:'K', x:'「嗯，我改。」'},
+   {k:'D', x:'脸一下红了，脑子里一片空白。'},
+   {k:'H', x:'「谢谢指正。」然后在心里把他从名单上划掉。'},
+   {k:'P', x:'「这条我认，其他几条不成立。」'}]},
+
+ {t:'很久没联系的人突然找你「在吗」。', o:[
+   {k:'T', x:'「有事？」'},
+   {k:'K', x:'「在。」'},
+   {k:'G', x:'「在在在！好久没聊了！」'},
+   {k:'H', x:'先放着不回，想清楚他要干嘛再回。'}]},
+
+ {t:'你的好友在群里跟别人聊得很热，没带你。', o:[
+   {k:'Y', x:'从头翻到尾，看他有没有提过你。'},
+   {k:'D', x:'退出群聊页面，觉得自己多余。'},
+   {k:'N', x:'冒了个泡，然后被拉进话题。'},
+   {k:'P', x:'「你们聊什么呢，也不叫我。」'}]},
+
+ {t:'镜头对着你，让你说两句。', o:[
+   {k:'T', x:'「我不会说。」（其实准备了）'},
+   {k:'D', x:'语无伦次，说完想找个地缝。'},
+   {k:'G', x:'张口就来，还加了个梗。'},
+   {k:'P', x:'接过来，讲得比主持人还稳。'}]},
+
+ {t:'有人在你面前说你最好的朋友不好。', o:[
+   {k:'Y', x:'「你再说一遍？」当场冷下来。'},
+   {k:'K', x:'「哦。」不接。'},
+   {k:'H', x:'笑着听完，回头把原话转述给朋友。'},
+   {k:'N', x:'「他其实人挺好的呀。」没多想。'}]}
 ];
 
 const ORDER = ['T','Y','K','D','G','H','N','P'];
-const MAXCNT = {}; QS.forEach(q=>q.o.forEach(o=>{MAXCNT[o.k]=(MAXCNT[o.k]||0)+1;}));
 
-/* 每个主型最难相处的那一型 */
+/* 最难相处的那一型 */
 const HARDEST = {
   T:['H','你猜不到他在想什么，只能一直猜。'],
   Y:['K','你给再多，他也不回应一句。'],
@@ -270,6 +414,18 @@ const HARDEST = {
   H:['N','你算到死，他根本不在这个局里。'],
   N:['H','你永远不知道他哪句话是真的。'],
   P:['D','他不接招，你的姿态全落空。']
+};
+
+/* 最合拍的那一型 */
+const EASIEST = {
+  T:['G','他从不接你的口是心非，只当你在撒娇。'],
+  Y:['D','他也怕失去，愿意被牢牢抓住。'],
+  K:['H','他能等，也不追问。'],
+  D:['G','他会主动，你只要点头。'],
+  G:['P','她接得住你的能量，也敢给你定规矩。'],
+  H:['K','他不试探你，你也不用算。'],
+  N:['P','她直接说，你不用猜。'],
+  P:['G','他不跟你较劲，也不会被你压住。']
 };
 
 let idx = 0, ans = [];
@@ -310,7 +466,6 @@ function prev(){ if(idx>0){ idx--; render(); window.scrollTo(0,0); } }
 function finish(){
   const raw = {T:0,Y:0,K:0,D:0,G:0,H:0,N:0,P:0};
   ans.forEach(k=>raw[k]++);
-  // 浓度：以最高项为基准折算
   const maxRaw = Math.max.apply(null, ORDER.map(k=>raw[k])) || 1;
   const pct = {};
   ORDER.forEach(k=> pct[k] = Math.min(99, Math.round(raw[k]/maxRaw*92)));
@@ -321,7 +476,6 @@ function finish(){
   document.getElementById('rn').textContent = T[main].name;
   document.getElementById('re').textContent = T[main].en;
   document.getElementById('rc').textContent = T[main].name + ' × ' + T[sub].name;
-
   document.getElementById('rv').textContent = T[main].line + ' ' + T[sub].line;
 
   const bars = document.getElementById('rbars'); bars.innerHTML='';
@@ -332,27 +486,48 @@ function finish(){
     bars.appendChild(d);
   });
 
-  // 危险指数：病娇 + 腹黑
-  const danger = Math.min(99, Math.round(pct.Y*0.7 + pct.H*0.5 + (main==='Y'?12:0)));
-  // 攻略难度：三无 + 社恐 + 公主
-  const hard = Math.min(99, Math.round(pct.K*0.5 + pct.D*0.45 + pct.P*0.4 + ((main==='K'||main==='D')?10:0)));
+  const danger = Math.min(99, Math.round(pct.Y*0.6 + pct.H*0.45 + (main==='Y'?8:0)));
+  const hard = Math.min(99, Math.round(pct.K*0.6 + pct.D*0.55 + pct.P*0.45 + ((main==='K'||main==='D')?8:0)));
   document.getElementById('rdanger').innerHTML = danger + '<em>/100</em>';
   document.getElementById('rhard').innerHTML = hard + '<em>/100</em>';
+  document.getElementById('rd2').innerHTML = danger + '<em>/100</em>';
+  document.getElementById('rh2').innerHTML = hard + '<em>/100</em>';
 
-  const cl = HARDEST[main];
-  document.getElementById('rclash').innerHTML = '最难搞的另一半 · <b>' + T[cl[0]].name + '</b>　' + cl[1];
+  // 数值解读
+  let dExp, hExp;
+  if(danger >= 70) dExp = '你的危险不在于会伤害谁，在于你自己也控不住浓度。靠近你的人会被照顾得很好，也会被盯得很紧。';
+  else if(danger >= 40) dExp = '大部分时候你能收住，只会在特定的人身上失控。这个人不多，但一旦出现，你的判断力会明显下降。';
+  else dExp = '你比你以为的安全，甚至安全到有点无趣。你不太会把情绪变成武器，也不太会闹。';
 
-  document.getElementById('rnote1').textContent = T[main].note;
-  document.getElementById('rnote2').textContent = T[sub].note;
+  if(hard >= 70) hExp = '想走近你需要时间，而且不保证有回报。能留下的人不多，但留下的都很稳。';
+  else if(hard >= 40) hExp = '你是慢热型，给够时间就会开门。问题在于大部分人没耐心等那扇门开。';
+  else hExp = '你其实很好接近，只是别人常误判你。你比你的表情友善得多。';
+  document.getElementById('rdExp').textContent = dExp;
+  document.getElementById('rhExp').textContent = hExp;
+
+  const hard2 = HARDEST[main], easy = EASIEST[main];
+  document.getElementById('rclash').innerHTML = '最难搞的另一半 · <b>' + T[hard2[0]].name + '</b>　' + hard2[1];
+  document.getElementById('rbest').innerHTML = '最合拍的另一半 · <b>' + T[easy[0]].name + '</b>　' + easy[1];
+
+  document.getElementById('rReal').textContent = T[main].real;
+  document.getElementById('rSeen').textContent = T[main].seen;
+  document.getElementById('rCost').textContent = T[main].cost;
+
+  document.getElementById('rSubName').textContent = '副属性 · ' + T[sub].name + ' ' + T[sub].en;
+  document.getElementById('rSub').textContent = T[sub].subline;
+
+  const ul = document.getElementById('rTips'); ul.innerHTML='';
+  T[main].tips.forEach(t=>{
+    const li = document.createElement('li'); li.textContent = t; ul.appendChild(li);
+  });
 
   go('result');
 }
 
 function shot(){
-  alert('直接截屏这一页就行。\n想要竖版长图，可以用手机自带的「长截图」。');
+  alert('直接截屏这一页就行。\n结果比较长，建议重点截第一张卡和「相处提示」。');
 }
 
-// 初始化
 document.getElementById('cover').classList.add('on');
 </script>
 </body>
