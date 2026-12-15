@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>属性鉴定 · 你是哪种娇</title>
+<style>
+  :root{
+    --bg:#0D0C10;
+    --bg2:#15131A;
+    --ink:#F4F1EA;
+    --dim:#8A8592;
+    --line:#2A2733;
+    --rose:#FF3F63;
+    --mint:#63E0C4;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg)}
+  body{
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+    line-height:1.6;min-height:100vh;overflow-x:hidden;
+  }
+  .app{width:100%;max-width:480px;margin:0 auto;padding:0 24px;min-height:100vh;display:flex;flex-direction:column}
+
+  button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+  .btn{display:block;width:100%;padding:17px;background:var(--rose);color:#0D0C10;font-size:15px;font-weight:700;letter-spacing:.06em;border-radius:1px}
+  .btn:active{opacity:.85}
+  .btn.line{background:none;border:1px solid var(--line);color:var(--ink);font-weight:500}
+  .btn.txt{background:none;color:var(--dim);font-size:12px;font-weight:400;padding:14px;text-decoration:underline;text-underline-offset:4px}
+
+  /* cover */
+  .cover{flex:1;display:none;flex-direction:column;justify-content:center;padding:60px 0 44px}
+  .cover.on{display:flex}
+  .kicker{font-size:10px;letter-spacing:.34em;color:var(--rose);margin-bottom:26px;font-weight:700}
+  h1{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:40px;line-height:1.22;font-weight:600;margin:0 0 8px;letter-spacing:.01em}
+  h1 .r{color:var(--rose)}
+  .sub{font-family:"Songti SC",Georgia,serif;font-size:19px;color:var(--dim);margin:0 0 30px}
+  .lede{font-size:14px;color:var(--dim);line-height:1.8;margin:0 0 34px}
+  .hr{height:1px;background:var(--line);margin:0 0 24px}
+  .stats{display:flex;gap:24px;margin-bottom:34px;font-size:11px;color:var(--dim);letter-spacing:.04em}
+  .stats b{display:block;font-family:"Songti SC",Georgia,serif;font-size:22px;color:var(--ink);font-weight:600;letter-spacing:0;margin-bottom:2px}
+
+  /* quiz */
+  .quiz{flex:1;display:none;flex-direction:column;justify-content:center;padding:26px 0 36px}
+  .quiz.on{display:flex}
+  .top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:12px}
+  .pbar{height:1px;background:var(--line);position:relative;margin-bottom:40px}
+  .pbar i{position:absolute;left:0;top:0;height:1px;background:var(--rose);width:0;transition:width .3s}
+  .scen{font-size:11px;letter-spacing:.22em;color:var(--rose);margin-bottom:14px}
+  .qtext{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:22px;line-height:1.62;font-weight:500;margin:0 0 26px}
+  .hint{font-size:12px;color:var(--dim);margin:-14px 0 24px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{
+    display:block;width:100%;text-align:left;padding:15px 16px;
+    background:var(--bg2);border:1px solid var(--line);color:var(--ink);
+    font-size:14px;line-height:1.6;border-radius:1px;transition:.16s
+  }
+  .opt:active{border-color:var(--rose);background:#1C1922}
+  .back{margin-top:20px;text-align:center;font-size:11px;color:var(--dim);letter-spacing:.1em}
+
+  /* result */
+  .result{flex:1;display:none;flex-direction:column;padding:32px 0 44px}
+  .result.on{display:flex}
+  .card{background:var(--bg2);border:1px solid var(--line);padding:30px 24px;margin-bottom:12px;border-radius:1px}
+  .ch{font-size:9px;letter-spacing:.32em;color:var(--rose);margin-bottom:20px;font-weight:700}
+  .tname{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:38px;font-weight:600;line-height:1.18;margin:0 0 4px}
+  .ten{font-size:10px;letter-spacing:.24em;color:var(--dim);margin-bottom:22px}
+  .combo{font-family:"Songti SC",Georgia,serif;font-size:15px;color:var(--mint);letter-spacing:.04em;margin-bottom:20px}
+  .verdict{font-family:"Songti SC",Georgia,serif;font-size:16px;line-height:1.85;margin:0 0 24px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .bars{display:flex;flex-direction:column;gap:11px;margin-bottom:22px}
+  .bar{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--dim)}
+  .bar .k{width:46px;flex:none;letter-spacing:.06em}
+  .bar .t{flex:1;height:2px;background:#221F2B;position:relative}
+  .bar .t i{position:absolute;left:0;top:0;height:2px;background:var(--dim)}
+  .bar.best .t i{background:var(--rose)}
+  .bar.best .k{color:var(--ink)}
+  .bar .v{width:26px;text-align:right;font-variant-numeric:tabular-nums}
+  .idx{display:flex;gap:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .idx div{flex:1}
+  .idx .l{font-size:10px;letter-spacing:.14em;color:var(--dim);margin-bottom:5px}
+  .idx .n{font-family:"Songti SC",Georgia,serif;font-size:20px}
+  .idx .n em{font-style:normal;font-size:11px;color:var(--dim);margin-left:5px}
+  .note{font-size:12px;color:var(--dim);line-height:1.8}
+  .clash{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);line-height:1.8}
+  .clash b{color:var(--mint);font-weight:600;font-family:"Songti SC",Georgia,serif;font-size:13px}
+  .foot{font-size:10px;color:#5C5866;text-align:center;letter-spacing:.1em;margin-top:14px}
+  .acts{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section class="cover on" id="cover">
+    <div class="kicker">DERETYPE DIAGNOSIS / 15 SCENES</div>
+    <h1>你是<br>哪种<span class="r">娇</span></h1>
+    <p class="sub">傲娇 · 病娇 · 三无 · 社恐 · 腹黑 · 元气 · 天然 · 公主</p>
+    <p class="lede">不问你「像不像」，只问你「那一刻会做什么」。<br>答完给你一个主属性、一个副属性，还有两个不太体面的数值。</p>
+    <div class="hr"></div>
+    <div class="stats">
+      <div><b>15</b>个情境</div>
+      <div><b>8</b>种属性</div>
+      <div><b>64</b>种组合</div>
+    </div>
+    <button class="btn" onclick="start()">开始鉴定</button>
+  </section>
+
+  <section class="quiz" id="quiz">
+    <div class="top"><span id="qi">01 / 15</span><span id="qg">SCENE</span></div>
+    <div class="pbar"><i id="pb"></i></div>
+    <div class="scen" id="scen">情境 01</div>
+    <h2 class="qtext" id="qt"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" onclick="prev()">← 上一题</button>
+  </section>
+
+  <section class="result" id="result">
+    <div class="card">
+      <div class="ch">YOUR ATTRIBUTE</div>
+      <h2 class="tname" id="rn">—</h2>
+      <div class="ten" id="re">—</div>
+      <div class="combo" id="rc">—</div>
+      <p class="verdict" id="rv">—</p>
+      <div class="bars" id="rbars"></div>
+      <div class="idx">
+        <div><div class="l">危险指数</div><div class="n" id="rdanger">—</div></div>
+        <div><div class="l">攻略难度</div><div class="n" id="rhard">—</div></div>
+      </div>
+      <div class="clash" id="rclash">—</div>
+    </div>
+    <div class="card">
+      <div class="ch">CAUTION</div>
+      <div class="note" id="rnote1">—</div>
+      <div class="note" id="rnote2" style="margin-top:13px;padding-top:13px;border-top:1px solid var(--line)">—</div>
+    </div>
+    <div class="acts">
+      <button class="btn" onclick="shot()">截图保存你的属性卡</button>
+      <button class="btn line" onclick="restart()">重新鉴定</button>
+    </div>
+    <div class="foot">娱乐向测试 · 不代表任何心理学诊断</div>
+  </section>
+
+</div>
+
+<script>
+/* ================= 属性定义 ================= */
+const T = {
+  T:{name:'傲娇', en:'TSUNDERE', line:'嘴上最先否认，心里最先在意。',
+     note:'你的问题从来不是不喜欢，是不肯第一个承认。你习惯用「随便」把在意包起来，然后等对方拆。'},
+  Y:{name:'病娇', en:'YANDERE', line:'爱到没有边界，是浪漫，也是警报。',
+     note:'你以为自己在深情，别人看到的是一个不肯松手的人。你的爱很浓，但浓度高到会让人缺氧。'},
+  K:{name:'三无', en:'KUUDERE', line:'不是冷淡，是没什么非要表达的。',
+     note:'你的情绪不是没有，是不往外走。你安静得让人以为你好相处，其实你只是懒得解释。'},
+  D:{name:'社恐娇', en:'DANDERE', line:'想被看见，又怕被看见。',
+     note:'你在心里演完了整场戏，然后什么也没说。机会大多不是被抢走的，是被你放走的。'},
+  G:{name:'元气', en:'GENKI', line:'能量太高，靠近的人会被带着跑。',
+     note:'你是那种把气氛点起来的人。好处是没人会尴尬，坏处是没人知道你也需要被接住。'},
+  H:{name:'腹黑', en:'HARAGURO', line:'笑得最好看的时候，通常在记账。',
+     note:'你不吵不闹，你只记得。你从不报复，你只是从此不再给。'},
+  N:{name:'天然', en:'TENNEN', line:'不是装傻，是真的没往那个方向想。',
+     note:'你的钝感是一种保护。你很少受伤，但也常常错过——有些话，说出口就那一次。'},
+  P:{name:'公主', en:'HIME', line:'不讨好，也不解释。',
+     note:'你知道自己值多少，所以不肯降价。这在关系里是优点，在团队里有时是麻烦。'}
+};
+
+/* ================= 15 个情境 ================= */
+/* 每题 4 个选项，分别指向不同属性 */
+const QS = [
+ {t:'你推的新周边限量 30 个，你抢到了。', o:[
+   {k:'T', x:'「抢是抢到了，其实也没多想要。」'},
+   {k:'Y', x:'顺手把剩下两个号也下单了，万一以后绝版'},
+   {k:'D', x:'抢到之后没敢发，怕被人问「你不是说不买了吗」'},
+   {k:'G', x:'直接在群里刷屏，拉着五个朋友一起抢'}]},
+
+ {t:'评论区有人说「你推的番很烂」。', o:[
+   {k:'H', x:'笑着回「嗯嗯，你说得对」，然后截图存好'},
+   {k:'N', x:'认真问他为什么这么觉得，聊了半小时'},
+   {k:'K', x:'不回，也不删，就当没看见'},
+   {k:'P', x:'「那你还点进来。」然后拉黑'}]},
+
+ {t:'暗恋的人给你发「在吗」。', o:[
+   {k:'D', x:'打了十遍草稿，最后只回了一个「在」'},
+   {k:'T', x:'隔四十分钟才回「干嘛」'},
+   {k:'G', x:'「在在在！怎么了怎么了！」'},
+   {k:'Y', x:'回「在」，然后开始想他为什么找我'}]},
+
+ {t:'一个不太熟的人突然对你特别好。', o:[
+   {k:'K', x:'先观察三天，什么都不表态'},
+   {k:'D', x:'觉得他有目的，本能想躲'},
+   {k:'N', x:'直接接受，觉得很暖'},
+   {k:'H', x:'接受，同时在心里记了一笔'}]},
+
+ {t:'约好 7 点见，他 8 点才到。', o:[
+   {k:'T', x:'一句「没事」，然后一整天话都变少'},
+   {k:'H', x:'笑着说没关系，请他吃了顿饭，账记着'},
+   {k:'G', x:'当场骂他一顿，五分钟后一起去吃饭'},
+   {k:'K', x:'什么都没说，下次不再约他'}]},
+
+ {t:'凌晨三点，你突然很想找个人说话。', o:[
+   {k:'D', x:'打开对话框，又关掉'},
+   {k:'Y', x:'去翻那个人的主页，一路翻到三年前'},
+   {k:'G', x:'直接打给最熟的那个，不管他睡没睡'},
+   {k:'N', x:'发了个表情包，然后自己也忘了想说什么'}]},
+
+ {t:'喜欢的人在群里说「我最近有点累」。', o:[
+   {k:'Y', x:'立刻私聊，连问三句「怎么了」'},
+   {k:'T', x:'在群里说「那你早点睡」，私聊什么都没说'},
+   {k:'D', x:'想了很久，最后只点了个赞'},
+   {k:'H', x:'什么都没说，第二天给他带了杯咖啡'}]},
+
+ {t:'有人当众夸你。', o:[
+   {k:'D', x:'脸红，想立刻消失'},
+   {k:'T', x:'「也还好吧」，心里高兴了一整天'},
+   {k:'P', x:'坦然收下，顺便回夸一句'},
+   {k:'K', x:'「嗯。」然后没有下文'}]},
+
+ {t:'好朋友交了新朋友，最近不太找你。', o:[
+   {k:'Y', x:'反复看他们的合照，看很多遍'},
+   {k:'D', x:'不主动问，但开始减少主动'},
+   {k:'H', x:'什么都没说，把她从置顶拉了下来'},
+   {k:'G', x:'直接问「你是不是不爱我了」'}]},
+
+ {t:'第一次见面的人说「你看起来很难接近」。', o:[
+   {k:'K', x:'「嗯，是这样。」'},
+   {k:'T', x:'「我哪有。」（其实很高兴被注意）'},
+   {k:'N', x:'「真的吗？我觉得我挺随和的啊。」'},
+   {k:'P', x:'「那是因为你还没跟我熟。」'}]},
+
+ {t:'你被误会了，对方还在气头上。', o:[
+   {k:'H', x:'让他先气着，等他自己发现'},
+   {k:'T', x:'憋着，一句解释都不给'},
+   {k:'D', x:'先道歉，虽然不知道自己错在哪'},
+   {k:'Y', x:'一直解释，解释到对方有点怕'}]},
+
+ {t:'一个人待着的时候，你最常——', o:[
+   {k:'N', x:'发呆，然后突然想起一件很久以前的事'},
+   {k:'Y', x:'点开那个人的动态'},
+   {k:'K', x:'什么都不做，也不需要做什么'},
+   {k:'G', x:'找人说话，或者去群里冒个泡'}]},
+
+ {t:'有人想借你最喜欢的那本漫画。', o:[
+   {k:'P', x:'借，但会补一句「弄坏你赔」'},
+   {k:'N', x:'直接给，还附赠讲解'},
+   {k:'K', x:'「不借。」也不觉得不好意思'},
+   {k:'Y', x:'借，然后每天问一次「看完了吗」'}]},
+
+ {t:'你生气的时候——', o:[
+   {k:'P', x:'明确告诉你哪里不对，然后要一个道歉'},
+   {k:'G', x:'当场炸，五分钟就好'},
+   {k:'H', x:'笑得更甜，然后慢慢疏远'},
+   {k:'N', x:'过一会儿自己就忘了为什么生气'}]},
+
+ {t:'漫展上，你看到一个和你推几乎一样的 coser。', o:[
+   {k:'P', x:'走过去，很自然地问能不能合照'},
+   {k:'G', x:'冲过去抱住，还要了联系方式'},
+   {k:'D', x:'想看，但绕开了那个摊位'},
+   {k:'N', x:'站在旁边看了很久，被对方发现才反应过来'}]}
+];
+
+const ORDER = ['T','Y','K','D','G','H','N','P'];
+const MAXCNT = {}; QS.forEach(q=>q.o.forEach(o=>{MAXCNT[o.k]=(MAXCNT[o.k]||0)+1;}));
+
+/* 每个主型最难相处的那一型 */
+const HARDEST = {
+  T:['H','你猜不到他在想什么，只能一直猜。'],
+  Y:['K','你给再多，他也不回应一句。'],
+  K:['G','他太吵了，你连喘气的地方都没有。'],
+  D:['P','他的理所当然，会让你更不敢开口。'],
+  G:['K','你的热情全部掉在地上，没人捡。'],
+  H:['N','你算到死，他根本不在这个局里。'],
+  N:['H','你永远不知道他哪句话是真的。'],
+  P:['D','他不接招，你的姿态全落空。']
+};
+
+let idx = 0, ans = [];
+
+function go(id){
+  ['cover','quiz','result'].forEach(k=>document.getElementById(k).classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function start(){ idx=0; ans=[]; go('quiz'); render(); }
+function restart(){ go('cover'); }
+
+function render(){
+  const q = QS[idx];
+  document.getElementById('qi').textContent = String(idx+1).padStart(2,'0')+' / '+QS.length;
+  document.getElementById('qg').textContent = 'ATTRIBUTE TEST';
+  document.getElementById('scen').textContent = '情境 ' + String(idx+1).padStart(2,'0');
+  document.getElementById('qt').textContent = q.t;
+  document.getElementById('pb').style.width = (idx/QS.length*100)+'%';
+  const box = document.getElementById('opts'); box.innerHTML='';
+  q.o.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className='opt'; b.textContent = o.x;
+    b.onclick = ()=>pick(i);
+    box.appendChild(b);
+  });
+  document.querySelector('.back').style.visibility = idx===0?'hidden':'visible';
+}
+
+function pick(i){
+  ans[idx] = QS[idx].o[i].k;
+  if(idx < QS.length-1){ idx++; render(); window.scrollTo(0,0); }
+  else finish();
+}
+function prev(){ if(idx>0){ idx--; render(); window.scrollTo(0,0); } }
+
+function finish(){
+  const raw = {T:0,Y:0,K:0,D:0,G:0,H:0,N:0,P:0};
+  ans.forEach(k=>raw[k]++);
+  // 浓度：以最高项为基准折算
+  const maxRaw = Math.max.apply(null, ORDER.map(k=>raw[k])) || 1;
+  const pct = {};
+  ORDER.forEach(k=> pct[k] = Math.min(99, Math.round(raw[k]/maxRaw*92)));
+
+  const sorted = ORDER.slice().sort((a,b)=> pct[b]-pct[a]);
+  const main = sorted[0], sub = sorted[1];
+
+  document.getElementById('rn').textContent = T[main].name;
+  document.getElementById('re').textContent = T[main].en;
+  document.getElementById('rc').textContent = T[main].name + ' × ' + T[sub].name;
+
+  document.getElementById('rv').textContent = T[main].line + ' ' + T[sub].line;
+
+  const bars = document.getElementById('rbars'); bars.innerHTML='';
+  sorted.forEach(k=>{
+    const d = document.createElement('div');
+    d.className = 'bar' + (k===main?' best':'');
+    d.innerHTML = '<span class="k">'+T[k].name+'</span><span class="t"><i style="width:'+pct[k]+'%"></i></span><span class="v">'+pct[k]+'</span>';
+    bars.appendChild(d);
+  });
+
+  // 危险指数：病娇 + 腹黑
+  const danger = Math.min(99, Math.round(pct.Y*0.7 + pct.H*0.5 + (main==='Y'?12:0)));
+  // 攻略难度：三无 + 社恐 + 公主
+  const hard = Math.min(99, Math.round(pct.K*0.5 + pct.D*0.45 + pct.P*0.4 + ((main==='K'||main==='D')?10:0)));
+  document.getElementById('rdanger').innerHTML = danger + '<em>/100</em>';
+  document.getElementById('rhard').innerHTML = hard + '<em>/100</em>';
+
+  const cl = HARDEST[main];
+  document.getElementById('rclash').innerHTML = '最难搞的另一半 · <b>' + T[cl[0]].name + '</b>　' + cl[1];
+
+  document.getElementById('rnote1').textContent = T[main].note;
+  document.getElementById('rnote2').textContent = T[sub].note;
+
+  go('result');
+}
+
+function shot(){
+  alert('直接截屏这一页就行。\n想要竖版长图，可以用手机自带的「长截图」。');
+}
+
+// 初始化
+document.getElementById('cover').classList.add('on');
+</script>
+</body>
+</html>
